@@ -1,0 +1,526 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_3ymup"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3ymup")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0431373, 0.113725, 0.0627451, 1)
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Header" type="HBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LogoLabel" type="Label" parent="RootMargin/RootVBox/Header" unique_name_in_owner="true"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "ROGUE 21"
+
+[node name="BlindBox" type="VBoxContainer" parent="RootMargin/RootVBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="AnteLabel" type="Label" parent="RootMargin/RootVBox/Header/BlindBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+text = "ANTE 1"
+
+[node name="BlindNameLabel" type="Label" parent="RootMargin/RootVBox/Header/BlindBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "Small Blind"
+
+[node name="LivesLabel" type="Label" parent="RootMargin/RootVBox/Header" unique_name_in_owner="true"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 28
+text = "♥♥♥"
+
+[node name="BossBanner" type="PanelContainer" parent="RootMargin/RootVBox" unique_name_in_owner="true"]
+visible = false
+layout_mode = 2
+
+[node name="BossBannerBody" type="VBoxContainer" parent="RootMargin/RootVBox/BossBanner"]
+layout_mode = 2
+alignment = 1
+
+[node name="BossBannerTitle" type="Label" parent="RootMargin/RootVBox/BossBanner/BossBannerBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "BOSS"
+
+[node name="BossBannerDesc" type="Label" parent="RootMargin/RootVBox/BossBanner/BossBannerBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Boss rule"
+
+[node name="ProgressBox" type="VBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="RootMargin/RootVBox/ProgressBox" unique_name_in_owner="true"]
+layout_mode = 2
+max_value = 150.0
+value = 0.0
+
+[node name="ProgressCaption" type="Label" parent="RootMargin/RootVBox/ProgressBox" unique_name_in_owner="true"]
+layout_mode = 2
+text = "Progress to blind target"
+
+[node name="ProgressLabel" type="Label" parent="RootMargin/RootVBox/ProgressBox" unique_name_in_owner="true"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "0 / 150 chips earned"
+
+[node name="TablePanel" type="PanelContainer" parent="RootMargin/RootVBox" unique_name_in_owner="true"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TableBody" type="VBoxContainer" parent="RootMargin/RootVBox/TablePanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="DealerSection" type="VBoxContainer" parent="RootMargin/RootVBox/TablePanel/TableBody"]
+layout_mode = 2
+alignment = 1
+
+[node name="DealerLabel" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/DealerSection" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "Dealer"
+
+[node name="DealerCards" type="HFlowContainer" parent="RootMargin/RootVBox/TablePanel/TableBody/DealerSection" unique_name_in_owner="true"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="DealerValueLabel" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/DealerSection" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="CountPanel" type="PanelContainer" parent="RootMargin/RootVBox/TablePanel/TableBody" unique_name_in_owner="true"]
+layout_mode = 2
+
+[node name="CountRow" type="HBoxContainer" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 26
+
+[node name="RunningCountBox" type="VBoxContainer" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow"]
+layout_mode = 2
+
+[node name="RunningCountLabel" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow/RunningCountBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Running"
+
+[node name="RunningCountValue" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow/RunningCountBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "+0"
+
+[node name="TrueCountBox" type="VBoxContainer" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow"]
+layout_mode = 2
+
+[node name="TrueCountLabel" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow/TrueCountBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "True Count"
+
+[node name="TrueCountValue" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow/TrueCountBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "+0.0"
+
+[node name="DecksLeftBox" type="VBoxContainer" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow"]
+layout_mode = 2
+
+[node name="DecksLeftLabel" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow/DecksLeftBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Decks Left"
+
+[node name="DecksLeftValue" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/CountPanel/CountRow/DecksLeftBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "6.0"
+
+[node name="PlayerSection" type="VBoxContainer" parent="RootMargin/RootVBox/TablePanel/TableBody"]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerLabel" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/PlayerSection" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "Your Hand"
+
+[node name="PlayerCards" type="HFlowContainer" parent="RootMargin/RootVBox/TablePanel/TableBody/PlayerSection" unique_name_in_owner="true"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="PlayerValueLabel" type="Label" parent="RootMargin/RootVBox/TablePanel/TableBody/PlayerSection" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="ActionBox" type="VBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BetRow" type="HBoxContainer" parent="RootMargin/RootVBox/ActionBox" unique_name_in_owner="true"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="BetLabel" type="Label" parent="RootMargin/RootVBox/ActionBox/BetRow"]
+layout_mode = 2
+text = "Bet:"
+
+[node name="Bet10Button" type="Button" parent="RootMargin/RootVBox/ActionBox/BetRow" unique_name_in_owner="true"]
+layout_mode = 2
+text = "10"
+
+[node name="Bet25Button" type="Button" parent="RootMargin/RootVBox/ActionBox/BetRow" unique_name_in_owner="true"]
+layout_mode = 2
+text = "25"
+
+[node name="Bet50Button" type="Button" parent="RootMargin/RootVBox/ActionBox/BetRow" unique_name_in_owner="true"]
+layout_mode = 2
+text = "50"
+
+[node name="Bet100Button" type="Button" parent="RootMargin/RootVBox/ActionBox/BetRow" unique_name_in_owner="true"]
+layout_mode = 2
+text = "100"
+
+[node name="ActionRow" type="HBoxContainer" parent="RootMargin/RootVBox/ActionBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="DealButton" type="Button" parent="RootMargin/RootVBox/ActionBox/ActionRow" unique_name_in_owner="true"]
+layout_mode = 2
+text = "Deal Hand"
+
+[node name="HitButton" type="Button" parent="RootMargin/RootVBox/ActionBox/ActionRow" unique_name_in_owner="true"]
+visible = false
+layout_mode = 2
+text = "Hit"
+
+[node name="StandButton" type="Button" parent="RootMargin/RootVBox/ActionBox/ActionRow" unique_name_in_owner="true"]
+visible = false
+layout_mode = 2
+text = "Stand"
+
+[node name="DoubleButton" type="Button" parent="RootMargin/RootVBox/ActionBox/ActionRow" unique_name_in_owner="true"]
+visible = false
+layout_mode = 2
+text = "Double"
+
+[node name="BankrollPanel" type="PanelContainer" parent="RootMargin/RootVBox/ActionBox" unique_name_in_owner="true"]
+layout_mode = 2
+
+[node name="BankrollBody" type="VBoxContainer" parent="RootMargin/RootVBox/ActionBox/BankrollPanel"]
+layout_mode = 2
+alignment = 1
+
+[node name="BankrollValue" type="Label" parent="RootMargin/RootVBox/ActionBox/BankrollPanel/BankrollBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+text = "200 chips"
+
+[node name="BankrollCaption" type="Label" parent="RootMargin/RootVBox/ActionBox/BankrollPanel/BankrollBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Bet and gold"
+
+[node name="BankrollMetaRow" type="HBoxContainer" parent="RootMargin/RootVBox/ActionBox/BankrollPanel/BankrollBody"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="CurrentBetLabel" type="Label" parent="RootMargin/RootVBox/ActionBox/BankrollPanel/BankrollBody/BankrollMetaRow"]
+layout_mode = 2
+text = "Bet:"
+
+[node name="CurrentBetValue" type="Label" parent="RootMargin/RootVBox/ActionBox/BankrollPanel/BankrollBody/BankrollMetaRow" unique_name_in_owner="true"]
+layout_mode = 2
+text = "25"
+
+[node name="GoldLabel" type="Label" parent="RootMargin/RootVBox/ActionBox/BankrollPanel/BankrollBody/BankrollMetaRow"]
+layout_mode = 2
+text = "Gold:"
+
+[node name="GoldValue" type="Label" parent="RootMargin/RootVBox/ActionBox/BankrollPanel/BankrollBody/BankrollMetaRow" unique_name_in_owner="true"]
+layout_mode = 2
+text = "3"
+
+[node name="JokersBox" type="VBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="JokersCaption" type="Label" parent="RootMargin/RootVBox/JokersBox" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "Jokers"
+
+[node name="JokerSlots" type="HFlowContainer" parent="RootMargin/RootVBox/JokersBox" unique_name_in_owner="true"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="Overlay" type="ColorRect" parent="." unique_name_in_owner="true"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.72)
+
+[node name="ModalCenter" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalStack" type="VBoxContainer" parent="Overlay/ModalCenter"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResultModal" type="PanelContainer" parent="Overlay/ModalCenter/ModalStack" unique_name_in_owner="true"]
+visible = false
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="ResultBody" type="VBoxContainer" parent="Overlay/ModalCenter/ModalStack/ResultModal"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="ResultTitle" type="Label" parent="Overlay/ModalCenter/ModalStack/ResultModal/ResultBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+text = "WIN"
+
+[node name="ResultSubtitle" type="Label" parent="Overlay/ModalCenter/ModalStack/ResultModal/ResultBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Subtitle"
+
+[node name="ResultBonusList" type="VBoxContainer" parent="Overlay/ModalCenter/ModalStack/ResultModal/ResultBody" unique_name_in_owner="true"]
+layout_mode = 2
+
+[node name="ResultProfit" type="Label" parent="Overlay/ModalCenter/ModalStack/ResultModal/ResultBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "+0 chips"
+
+[node name="ResultContinueButton" type="Button" parent="Overlay/ModalCenter/ModalStack/ResultModal/ResultBody" unique_name_in_owner="true"]
+layout_mode = 2
+text = "Continue"
+
+[node name="ShopModal" type="PanelContainer" parent="Overlay/ModalCenter/ModalStack" unique_name_in_owner="true"]
+visible = false
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 2
+
+[node name="ShopBody" type="VBoxContainer" parent="Overlay/ModalCenter/ModalStack/ShopModal"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShopTitle" type="Label" parent="Overlay/ModalCenter/ModalStack/ShopModal/ShopBody"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+text = "The Shop"
+
+[node name="ShopGoldValue" type="Label" parent="Overlay/ModalCenter/ModalStack/ShopModal/ShopBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "Gold: 0"
+
+[node name="ShopOffers" type="HFlowContainer" parent="Overlay/ModalCenter/ModalStack/ShopModal/ShopBody" unique_name_in_owner="true"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="ShopOwnedLabel" type="Label" parent="Overlay/ModalCenter/ModalStack/ShopModal/ShopBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Owned Jokers"
+
+[node name="OwnedJokers" type="HFlowContainer" parent="Overlay/ModalCenter/ModalStack/ShopModal/ShopBody" unique_name_in_owner="true"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="ShopNextButton" type="Button" parent="Overlay/ModalCenter/ModalStack/ShopModal/ShopBody" unique_name_in_owner="true"]
+layout_mode = 2
+text = "Next Blind"
+
+[node name="BossModal" type="PanelContainer" parent="Overlay/ModalCenter/ModalStack" unique_name_in_owner="true"]
+visible = false
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+
+[node name="BossBody" type="VBoxContainer" parent="Overlay/ModalCenter/ModalStack/BossModal"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="BossCaption" type="Label" parent="Overlay/ModalCenter/ModalStack/BossModal/BossBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Boss Blind"
+
+[node name="BossName" type="Label" parent="Overlay/ModalCenter/ModalStack/BossModal/BossBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+text = "The Shark"
+
+[node name="BossDesc" type="Label" parent="Overlay/ModalCenter/ModalStack/BossModal/BossBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Boss description"
+
+[node name="BossTarget" type="Label" parent="Overlay/ModalCenter/ModalStack/BossModal/BossBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Target"
+
+[node name="BossAcceptButton" type="Button" parent="Overlay/ModalCenter/ModalStack/BossModal/BossBody" unique_name_in_owner="true"]
+layout_mode = 2
+text = "Accept the Challenge"
+
+[node name="GameOverModal" type="PanelContainer" parent="Overlay/ModalCenter/ModalStack" unique_name_in_owner="true"]
+visible = false
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+
+[node name="GameOverBody" type="VBoxContainer" parent="Overlay/ModalCenter/ModalStack/GameOverModal"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="GameOverTitle" type="Label" parent="Overlay/ModalCenter/ModalStack/GameOverModal/GameOverBody"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+text = "BUST"
+
+[node name="GameOverSubtitle" type="Label" parent="Overlay/ModalCenter/ModalStack/GameOverModal/GameOverBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "The house always wins... eventually."
+
+[node name="GameOverBlind" type="Label" parent="Overlay/ModalCenter/ModalStack/GameOverModal/GameOverBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Reached Ante 1, Blind 1"
+
+[node name="GameOverButton" type="Button" parent="Overlay/ModalCenter/ModalStack/GameOverModal/GameOverBody" unique_name_in_owner="true"]
+layout_mode = 2
+text = "Play Again"
+
+[node name="VictoryModal" type="PanelContainer" parent="Overlay/ModalCenter/ModalStack" unique_name_in_owner="true"]
+visible = false
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+
+[node name="VictoryBody" type="VBoxContainer" parent="Overlay/ModalCenter/ModalStack/VictoryModal"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="VictoryTitle" type="Label" parent="Overlay/ModalCenter/ModalStack/VictoryModal/VictoryBody"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+text = "TABLE CLEARED"
+
+[node name="VictorySubtitle" type="Label" parent="Overlay/ModalCenter/ModalStack/VictoryModal/VictoryBody" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "You've broken the house. For now."
+
+[node name="VictoryButton" type="Button" parent="Overlay/ModalCenter/ModalStack/VictoryModal/VictoryBody" unique_name_in_owner="true"]
+layout_mode = 2
+text = "Run Again"
+
+[node name="ToastPanel" type="PanelContainer" parent="." unique_name_in_owner="true"]
+visible = false
+layout_mode = 1
+offset_left = 932.0
+offset_top = 18.0
+offset_right = 1236.0
+offset_bottom = 84.0
+
+[node name="ToastLabel" type="Label" parent="ToastPanel" unique_name_in_owner="true"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+text = "Toast"

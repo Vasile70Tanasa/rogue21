@@ -1,0 +1,9 @@
+# Godot editor cache
+.godot/
+
+# Original prototype kept outside the repo
+blackjack-rogue.html
+
+# OS junk
+.DS_Store
+Thumbs.db
